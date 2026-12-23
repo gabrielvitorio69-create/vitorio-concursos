@@ -69,7 +69,7 @@ export default async function NivelPage({ params }: { params: Promise<{ nivel: s
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {editais.map((e) => (<li key={e.id}>{e.nome} — {e.banca} ({e.ano})</li>))}
           </ul>
-          <p className="mt-3">As ênfases são históricas e podem pertencer a editais diferentes. Um novo edital pode alterar nomes, requisitos e conteúdos. Consulte sempre o edital vigente. <Link href="/fontes/" className="font-semibold text-brand-700 underline">Ver fontes oficiais</Link>.</p>
+          <p className="mt-3">A banca contratada para o próximo concurso é a Fundação Cesgranrio, e todo o material segue o modelo da Cesgranrio. Os conteúdos exibidos são os dos últimos editais de cada ênfase; o novo edital pode alterar nomes, requisitos e conteúdos. Consulte sempre o edital vigente. <Link href="/fontes/" className="font-semibold text-brand-700 underline">Ver fontes oficiais</Link>.</p>
         </div>
       </section>
     </>

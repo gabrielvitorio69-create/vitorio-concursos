@@ -5,9 +5,9 @@ import { BuyButton } from "@/components/BuyButton";
 import { Icon } from "@/components/Icon";
 import { Syllabus } from "@/components/Syllabus";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
-import { KitGrid, Diferenciais, TeacherSection, OfferCard, FAQ, buildFaq, FinalCTA, SectionHeading, DisclaimerBox, Testimonials } from "@/components/sections";
+import { BoardBanner, KitGrid, Diferenciais, TeacherSection, OfferCard, FAQ, buildFaq, FinalCTA, SectionHeading, DisclaimerBox, Testimonials } from "@/components/sections";
 import { ESCOLARIDADES, enfasesBy, enfaseUrl, getEdital, getEnfase, publishedEnfases } from "@/lib/data";
-import { PRODUCT, SITE, formatPrice } from "@/lib/config";
+import { PRODUCT, SITE, formatPrice, EXAM_BOARD } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: P) {
   const nome = e.nomeCurto ?? e.nome;
   return pageMetadata({
     title: `Petrobras ${nome}: apostila, simulados e conteúdo programático`,
-    description: `Projeto Petrobras 60D para a ênfase ${e.nome} (${esc}): cronograma de 60 dias, apostila completa, apostila resumida, 10 simulados comentados e conteúdo programático do edital de referência.`,
+    description: `Projeto Petrobras 60D para a ênfase ${e.nome} (${esc}), no modelo da ${EXAM_BOARD.short}: cronograma de 60 dias, apostila completa, apostila resumida, 10 simulados comentados e conteúdo programático do edital de referência.`,
     path: enfaseUrl(e),
-    keywords: [`concurso Petrobras ${nome}`, `apostila Petrobras ${nome}`, `simulado Petrobras ${nome}`, "conteúdo programático Petrobras", e.escolaridade === "superior" ? "Petrobras nível superior" : "Petrobras nível técnico"],
+    keywords: [`concurso Petrobras ${nome}`, "Petrobras Cesgranrio", `apostila Petrobras ${nome}`, `simulado Petrobras ${nome}`, "conteúdo programático Petrobras", e.escolaridade === "superior" ? "Petrobras nível superior" : "Petrobras nível técnico"],
   });
 }
 
@@ -86,8 +86,9 @@ export default async function EnfasePage({ params }: P) {
               <div><dt className="text-white/50">Edital de referência</dt><dd className="font-semibold text-white">{ed.nome}</dd></div>
               <div className="flex gap-6">
                 <div><dt className="text-white/50">Ano</dt><dd className="font-semibold text-white">{ed.ano}</dd></div>
-                <div><dt className="text-white/50">Banca</dt><dd className="font-semibold text-white">{ed.banca}</dd></div>
+                <div><dt className="text-white/50">Banca do edital</dt><dd className="font-semibold text-white">{ed.banca}</dd></div>
               </div>
+              <div className="rounded-lg bg-gold-400/15 px-3 py-2"><dt className="text-gold-300/80">Próximo concurso</dt><dd className="font-semibold text-gold-300">Banca {EXAM_BOARD.name} · material no modelo {EXAM_BOARD.short}</dd></div>
               {e.requisito && (
                 <div>
                   <dt className="text-white/50">Requisito (edital)</dt>
@@ -120,11 +121,15 @@ export default async function EnfasePage({ params }: P) {
           <div className="card p-6 text-sm leading-relaxed text-ink-700">
             <p>
               O <strong>Projeto Petrobras 60D — {e.nomeCurto ?? e.nome}</strong> organiza o seu estudo em 60 dias, com cronograma, apostila completa, revisão estratégica,
-              10 simulados comentados e um guia de prova. Todo o material segue o conteúdo programático do <strong>{ed.nome}</strong> ({ed.banca}, {ed.ano}).
+              10 simulados comentados e um guia de prova. O conteúdo segue o programa do <strong>{ed.nome}</strong> ({ed.banca}, {ed.ano}), último edital da ênfase, e todo o material é elaborado no <strong>modelo da {EXAM_BOARD.short}</strong>, banca contratada para o próximo concurso.
             </p>
-            {ed.estruturaProva && <p className="mt-3"><strong>Prova no edital de referência:</strong> {ed.estruturaProva}</p>}
+            {ed.estruturaProva && <p className="mt-3"><strong>Prova no edital anterior ({ed.banca}):</strong> {ed.estruturaProva}</p>}
           </div>
         </div>
+      </section>
+
+      <section className="pt-10 sm:pt-14">
+        <div className="container-x"><BoardBanner /></div>
       </section>
 
       {/* BLOCO 3 — Conteúdo programático */}

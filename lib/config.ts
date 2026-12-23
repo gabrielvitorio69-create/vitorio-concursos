@@ -8,6 +8,15 @@
 /** Link ÚNICO de pagamento (InfinitePay). Usado em TODOS os botões de compra. */
 export const PAYMENT_URL = "https://checkout.infinitepay.io/gabriel-vitorio-07/yxPjLqLvnp";
 
+/**
+ * Banca do PRÓXIMO concurso (contratada pela Petrobras), informada pela Vitorio Concursos.
+ * Todo o material (apostilas, simulados e guia) segue o modelo desta banca.
+ */
+export const EXAM_BOARD = {
+  short: "Cesgranrio",
+  name: "Fundação Cesgranrio",
+};
+
 export const PRODUCT = {
   name: "Projeto Petrobras 60D",
   /** Preço em centavos para evitar erros de arredondamento. 35000 = R$ 350,00 */
@@ -106,7 +115,7 @@ export const SITE = {
   locale: "pt_BR",
   defaultTitle: "Projeto Petrobras 60D | Vitorio Concursos",
   defaultDescription:
-    "Preparação para o concurso Petrobras: cronograma de 60 dias, apostila completa, apostila resumida, 10 simulados comentados e guia de prova para a sua ênfase de nível técnico ou superior.",
+    "Preparação para o concurso Petrobras no modelo da Cesgranrio: cronograma de 60 dias, apostila completa, apostila resumida, 10 simulados comentados e guia de prova para a sua ênfase de nível técnico ou superior.",
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
   metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
 };

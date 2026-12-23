@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { KitGrid, KitMockup, SectionHeading, TeacherSection, SocialSection, HowItWorks, FinalCTA, Testimonials, DisclaimerBox, FAQ, buildFaq } from "@/components/sections";
+import { BoardBanner, KitGrid, KitMockup, SectionHeading, TeacherSection, SocialSection, HowItWorks, FinalCTA, Testimonials, DisclaimerBox, FAQ, buildFaq } from "@/components/sections";
 import { BuyButton } from "@/components/BuyButton";
 import { enfasesBy } from "@/lib/data";
 import { formatPrice } from "@/lib/config";
@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   description:
     "Sua preparação para a Petrobras começa aqui: cronograma de 60 dias, apostila completa, apostila resumida, 10 simulados comentados e guia de prova para ênfases de nível técnico e superior.",
   path: "/",
-  keywords: ["concurso Petrobras", "Petrobras nível técnico", "Petrobras nível superior", "apostila Petrobras", "material Petrobras", "simulado Petrobras", "preparação Petrobras"],
+  keywords: ["concurso Petrobras", "Petrobras Cesgranrio", "Petrobras nível técnico", "Petrobras nível superior", "apostila Petrobras", "material Petrobras", "simulado Petrobras", "preparação Petrobras"],
 });
 
 export default function Home() {
@@ -52,8 +52,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* BANCA */}
+      <section className="pt-10 sm:pt-14">
+        <div className="container-x"><BoardBanner /></div>
+      </section>
+
       {/* APRESENTAÇÃO */}
-      <section id="o-projeto" className="section scroll-mt-16">
+      <section id="o-projeto" className="section scroll-mt-16 !pt-12 sm:!pt-16">
         <div className="container-x">
           <SectionHeading
             eyebrow="O que é o Projeto Petrobras 60D"

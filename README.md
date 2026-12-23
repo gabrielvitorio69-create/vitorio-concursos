@@ -64,6 +64,7 @@ Tudo o que muda com frequência está em **`lib/config.ts`**:
 |---|---|
 | **Link de pagamento** (usado em todos os botões de compra) | `PAYMENT_URL` |
 | Preço | `PRODUCT.priceCents` (em centavos: `35000` = R$ 350,00) |
+| Banca do próximo concurso (exibida no site: “material no modelo da Cesgranrio”) | `EXAM_BOARD` |
 | Instagram / YouTube | `SOCIAL` (o `youtube.url` está `null` até você confirmar o endereço do canal) |
 | Foto do Professor Gabriel | coloque o arquivo em `public/images/professor-gabriel.jpg` e defina `BRAND.teacherPhoto = "/images/professor-gabriel.jpg"` |
 | Prazo de entrega, garantia, reembolso, contato | `POLICIES` (enquanto for `null`, o site mostra um texto neutro, sem inventar prazos) |
@@ -131,4 +132,5 @@ Opcionais: `NEXT_PUBLIC_GA_ID` (Google Analytics 4) e `NEXT_PUBLIC_META_PIXEL_ID
 
 - O site deixa claro que é um material **independente**, sem vínculo com a Petrobras ou com as bancas. Não usa o logotipo da Petrobras.
 - Não promete aprovação, não inventa depoimentos, números, contadores ou notificações de compra.
+- A banca contratada para o próximo concurso é a **Fundação Cesgranrio**, e o site informa que todo o material segue o modelo da Cesgranrio (página inicial, páginas de ênfase, oferta, kit e perguntas frequentes).
 - O conteúdo programático vem dos editais oficiais citados em cada página. As ênfases são **históricas** e vêm de dois editais diferentes: técnico PSP RH 2023.2 e superior PSP RH 2021, ambos do Cebraspe. Um novo edital pode mudar tudo isso.

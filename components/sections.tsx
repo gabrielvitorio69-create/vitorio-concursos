@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { KIT, DIFERENCIAIS } from "@/data/kit";
-import { BRAND, SOCIAL, PRODUCT, formatPrice, SCARCITY, TESTIMONIALS, POLICIES, DISCLAIMER } from "@/lib/config";
+import { BRAND, SOCIAL, PRODUCT, formatPrice, SCARCITY, TESTIMONIALS, POLICIES, DISCLAIMER, EXAM_BOARD } from "@/lib/config";
 import { Icon, InstagramIcon, YouTubeIcon } from "./Icon";
 import { BuyButton } from "./BuyButton";
 
@@ -41,6 +41,19 @@ export function KitMockup() {
   );
 }
 
+/** Faixa informando a banca do próximo concurso. */
+export function BoardBanner({ dark = false }: { dark?: boolean }) {
+  return (
+    <div className={`flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-center sm:gap-5 sm:p-6 ${dark ? "border border-gold-400/30 bg-gold-400/10 text-white" : "border border-gold-500/30 bg-gold-300/15 text-ink-900"}`}>
+      <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${dark ? "bg-gold-400 text-ink-950" : "bg-ink-950 text-gold-400"}`}><Icon name="target" className="h-6 w-6" /></span>
+      <p className="text-sm leading-relaxed sm:text-base">
+        <strong className={dark ? "text-gold-300" : "text-ink-950"}>Próximo concurso: banca {EXAM_BOARD.name}.</strong>{" "}
+        A {EXAM_BOARD.short} é a banca contratada para o próximo concurso da Petrobras, e <strong>todo o material do Projeto Petrobras 60D segue o modelo da {EXAM_BOARD.short}</strong>.
+      </p>
+    </div>
+  );
+}
+
 export function KitGrid({ compact = false }: { compact?: boolean }) {
   return (
     <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -64,7 +77,6 @@ export function KitGrid({ compact = false }: { compact?: boolean }) {
               ))}
             </ul>
           )}
-          {"nota" in k && k.nota && <p className="mt-4 rounded-lg bg-gold-300/20 p-3 text-xs leading-relaxed text-ink-800">{k.nota}</p>}
         </article>
       ))}
     </div>
@@ -202,6 +214,7 @@ export function OfferCard({ enfaseNome, location = "oferta" }: { enfaseNome?: st
         </div>
         <h2 className="mt-5 font-display text-3xl font-extrabold uppercase !text-white sm:text-4xl">{PRODUCT.name}</h2>
         {enfaseNome && <p className="mt-2 text-white/70">Ênfase: <strong className="text-white">{enfaseNome}</strong></p>}
+        <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-gold-400/15 px-3 py-1 text-xs font-semibold text-gold-300">Todo o material no modelo da {EXAM_BOARD.short}</p>
         <ul className="mt-6 grid gap-2.5 text-white/85 sm:grid-cols-2">
           {KIT.map((k) => (
             <li key={k.id} className="flex gap-2.5 text-sm sm:text-base">
@@ -286,12 +299,13 @@ export function supportText(): string {
 export function buildFaq(enfaseNome?: string): { q: string; a: string }[] {
   const nome = enfaseNome ? `a ênfase ${enfaseNome}` : "a sua ênfase";
   return [
-    { q: "O material é específico para minha ênfase?", a: `Sim. O cronograma, as apostilas e os simulados do Projeto Petrobras 60D são organizados para ${nome}, com base no conteúdo programático do edital de referência indicado nesta página.` },
+    { q: "O material é específico para minha ênfase?", a: `Sim. O cronograma, as apostilas e os simulados do Projeto Petrobras 60D são organizados para ${nome}, com base no conteúdo programático do edital de referência indicado nesta página e no modelo da ${EXAM_BOARD.short}, banca do próximo concurso.` },
+    { q: "Qual é a banca do próximo concurso?", a: `A banca contratada para o próximo concurso da Petrobras é a ${EXAM_BOARD.name}. Todo o material do Projeto Petrobras 60D (apostilas, simulados e guia de prova) segue o modelo da ${EXAM_BOARD.short}. O conteúdo programático exibido no site é o do último edital da ênfase, até a publicação do novo edital.` },
     { q: "O material é digital?", a: "Sim. Todo o material é digital, entregue principalmente em PDF. Não há envio de material impresso." },
     { q: "Como receberei os arquivos?", a: `${deliveryText()} ${supportText()}` },
     { q: "O que está incluído?", a: "Cinco materiais: (1) Cronograma estratégico de 60 dias; (2) Apostila completa; (3) Apostila resumida — O Néctar da Petrobras; (4) 10 simulados com gabaritos comentados; (5) Guia de dicas de prova com o Professor Gabriel." },
     { q: "O cronograma tem duração de 60 dias?", a: "Sim. O cronograma foi planejado para 60 dias de estudo, com organização diária, revisões, exercícios, simulados e revisão final. Você pode adaptá-lo à sua rotina." },
-    { q: "Os simulados possuem gabaritos comentados?", a: "Sim. São 10 simulados com questões originais, cada um com gabarito e comentários explicativos." },
+    { q: "Os simulados possuem gabaritos comentados?", a: `Sim. São 10 simulados com questões originais no modelo da ${EXAM_BOARD.short}, cada um com gabarito e comentários explicativos.` },
     { q: "Posso estudar pelo celular?", a: "Sim. Os arquivos em PDF podem ser abertos no celular, no tablet ou no computador." },
     { q: "O material é oficial da Petrobras?", a: "Não. O Projeto Petrobras 60D é um material preparatório independente, produzido pela Vitorio Concursos. Não há vínculo, parceria, patrocínio ou aprovação da Petrobras ou das bancas organizadoras." },
     { q: "O material garante a aprovação?", a: "Não. Nenhum material garante aprovação. O Projeto Petrobras 60D oferece organização, estratégia e conteúdo direcionado para que você aproveite melhor o seu tempo de estudo." },
