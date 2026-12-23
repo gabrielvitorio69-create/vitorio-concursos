@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers (arquivos estáticos). O build (npm run build) gera a pasta "out".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vitorio-concursos",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
