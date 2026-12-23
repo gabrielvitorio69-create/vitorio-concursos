@@ -1,8 +1,8 @@
-import { PAYMENT_URL } from "@/lib/config";
+import { paymentUrlFor, type EscolaridadeCheckout } from "@/lib/config";
 import { Icon } from "./Icon";
 
 /**
- * Botão de compra ÚNICO do site. Sempre aponta para PAYMENT_URL (InfinitePay).
+ * Botão de compra do site. Aponta para o link InfinitePay da escolaridade (PAYMENT_URLS).
  * O atributo data-buy="true" é usado no teste automatizado (scripts/test-site.mjs).
  */
 export function BuyButton({
@@ -11,7 +11,9 @@ export function BuyButton({
   className = "",
   location,
   full = false,
+  escolaridade,
 }: {
+  escolaridade: EscolaridadeCheckout;
   children?: React.ReactNode;
   size?: "md" | "lg";
   className?: string;
@@ -22,10 +24,11 @@ export function BuyButton({
   const sizes = size === "lg" ? "px-7 py-4 text-base sm:text-lg" : "px-5 py-3 text-sm sm:text-base";
   return (
     <a
-      href={PAYMENT_URL}
+      href={paymentUrlFor(escolaridade)}
       target="_blank"
       rel="noopener noreferrer"
       data-buy="true"
+      data-escolaridade={escolaridade}
       data-location={location}
       className={`btn-gold group ${sizes} ${full ? "w-full" : ""} ${className}`}
     >

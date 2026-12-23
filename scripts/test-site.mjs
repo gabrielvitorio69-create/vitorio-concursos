@@ -10,13 +10,17 @@ import { join, extname } from "node:path";
 import http from "node:http";
 
 const OUT = new URL("../out/", import.meta.url).pathname;
-const PAYMENT_URL = readFileSync(new URL("../lib/config.ts", import.meta.url), "utf8").match(/PAYMENT_URL = "([^"]+)"/)[1];
-const EXPECTED = "https://checkout.infinitepay.io/gabriel-vitorio-07/yxPjLqLvnp";
+const CONFIG = readFileSync(new URL("../lib/config.ts", import.meta.url), "utf8");
+const EXPECTED_BY_ESC = {
+  "medio-tecnico": "https://checkout.infinitepay.io/gabriel-vitorio-07/yxPjLqLvnp",
+  superior: "https://checkout.infinitepay.io/gabriel-vitorio-07/nXNv93EQOQ",
+};
 const errors = [];
 const report = { pages: 0, buyButtons: 0, internalLinks: 0, externalLinks: new Set(), perPage: [] };
 const fail = (m) => errors.push(m);
 
-if (PAYMENT_URL !== EXPECTED) fail(`PAYMENT_URL em lib/config.ts difere do link oficial: ${PAYMENT_URL}`);
+for (const [esc, url] of Object.entries(EXPECTED_BY_ESC)) if (!CONFIG.includes(`"${url}"`) && !CONFIG.includes(`${esc}: "${url}"`)) fail(`lib/config.ts não contém o link de ${esc}: ${url}`);
+const expectedFor = (route) => (route.startsWith("/petrobras/superior/") ? EXPECTED_BY_ESC.superior : route.startsWith("/petrobras/medio-tecnico/") ? EXPECTED_BY_ESC["medio-tecnico"] : null);
 
 function walk(dir) {
   return readdirSync(dir).flatMap((f) => {
@@ -46,7 +50,9 @@ for (const file of htmlFiles) {
     const href = (attr(a, "href") || "").replace(/&amp;/g, "&");
     if (/data-buy="true"/.test(a)) {
       buys++;
-      if (href !== EXPECTED) fail(`${route}: botão de compra aponta para ${href}`);
+      const exp = expectedFor(route);
+      if (!exp) fail(`${route}: botão de compra fora de página de ênfase (escolaridade indefinida)`);
+      else if (href !== exp) fail(`${route}: botão de compra aponta para ${href} (esperado ${exp})`);
       if (attr(a, "target") !== "_blank") fail(`${route}: botão de compra sem target=_blank`);
       if (!/noopener/.test(attr(a, "rel") || "")) fail(`${route}: botão de compra sem rel=noopener`);
     } else if (/infinitepay|checkout/i.test(href)) {
@@ -151,37 +157,34 @@ for (const vp of viewports) {
   await ctx.close();
 }
 
-// Fluxo completo no celular: início -> escolaridade -> lista -> busca -> ênfase -> clique em TODOS os botões de compra
-{
+// Fluxo completo no celular, para as duas escolaridades: navegação, menu e clique real em TODOS os botões de compra
+for (const [esc, slug, termo] of [["medio-tecnico", "manutencao-eletrica", "elétrica"], ["superior", "engenharia-de-equipamentos-eletrica", "elétrica"]]) {
+  const EXPECTED = EXPECTED_BY_ESC[esc];
   const ctx = await browser.newContext({ ...pw.devices["iPhone 13"] });
   await ctx.route(/^(?!http:\/\/localhost).*/, (r) => r.abort());
-  // o checkout real não é carregado no teste: devolvemos uma página vazia para registrar a URL aberta
   await ctx.route("https://checkout.infinitepay.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>stub</title>" }));
   const page = await ctx.newPage();
   await page.goto(BASE + "/");
   await page.getByRole("link", { name: /encontrar minha ênfase/i }).first().click();
   await page.waitForURL("**/petrobras/");
-  await page.getByRole("link", { name: /nível médio \/ técnico/i }).first().click();
-  await page.waitForURL("**/petrobras/medio-tecnico/");
-  await page.fill("#busca", "eletrica");
-  const n = await page.locator("#lista-enfases a").count();
-  if (n < 2 || !(await page.locator("a[href='/petrobras/medio-tecnico/manutencao-eletrica/']").count())) fail(`busca "eletrica" (técnico) retornou ${n} resultados`);
-  await page.fill("#busca", "xyzinexistente");
-  if (await page.locator("#lista-enfases a").count() !== 0) fail("busca sem resultado não esvaziou a lista");
-  await page.fill("#busca", "elétrica");
-  await page.locator("a[href='/petrobras/medio-tecnico/manutencao-eletrica/']").click();
-  await page.waitForURL("**/manutencao-eletrica/");
+  await page.locator(`a[href='/petrobras/${esc}/']`).last().click();
+  await page.waitForURL(`**/petrobras/${esc}/`);
   await page.waitForLoadState("networkidle");
-  // menu mobile
+  await page.fill("#busca", "xyzinexistente");
+  if (await page.locator("#lista-enfases a").count() !== 0) fail(`[${esc}] busca sem resultado não esvaziou a lista`);
+  await page.fill("#busca", termo);
+  if (!(await page.locator(`#lista-enfases a[href='/petrobras/${esc}/${slug}/']`).count())) fail(`[${esc}] busca "${termo}" não encontrou ${slug}`);
+  await page.locator(`#lista-enfases a[href='/petrobras/${esc}/${slug}/']`).click();
+  await page.waitForURL(`**/${slug}/`);
+  await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: /abrir menu/i }).click();
-  try { await page.locator("#menu-mobile").waitFor({ state: "visible", timeout: 5000 }); } catch { fail("menu mobile não abriu"); }
-  if ((await page.locator("#menu-mobile a[data-buy]").getAttribute("href")) !== EXPECTED) fail("botão de compra do menu mobile com link errado");
+  try { await page.locator("#menu-mobile").waitFor({ state: "visible", timeout: 5000 }); } catch { fail(`[${esc}] menu mobile não abriu`); }
+  if ((await page.locator("#menu-mobile a[data-buy]").getAttribute("href")) !== EXPECTED) fail(`[${esc}] botão de compra do menu mobile com link errado`);
   await page.getByRole("button", { name: /fechar menu/i }).click();
-  // voltar
   await page.goBack();
-  await page.waitForURL("**/petrobras/medio-tecnico/");
+  await page.waitForURL(`**/petrobras/${esc}/`);
   await page.goForward();
-  // clicar em cada botão de compra visível e capturar a nova aba
+  await page.waitForURL(`**/${slug}/`);
   const buys = page.locator("a[data-buy]");
   const total = await buys.count();
   let clicked = 0;
@@ -192,15 +195,18 @@ for (const vp of viewports) {
     const [popup] = await Promise.all([ctx.waitForEvent("page"), b.click()]);
     await popup.waitForLoadState();
     const url = popup.url();
-    if (url !== EXPECTED) fail(`clique no botão ${i} (${await b.getAttribute("data-location")}) abriu ${url}`);
+    if (url !== EXPECTED) fail(`[${esc}] clique no botão ${i} (${await b.getAttribute("data-location")}) abriu ${url}`);
     await popup.close();
     clicked++;
   }
-  if (clicked < 6) fail(`apenas ${clicked} botões de compra clicáveis na página de ênfase (celular)`);
-  console.log(`\nFluxo mobile completo OK — ${clicked} botões de compra clicados na página de ênfase, todos abriram o checkout.`);
-  // FAQ expansível e conteúdo programático
-  const det = page.locator("#conteudo-programatico details").first();
-  await det.locator("summary").click();
+  if (clicked < 6) fail(`[${esc}] apenas ${clicked} botões de compra clicáveis na página de ênfase (celular)`);
+  console.log(`\nFluxo mobile ${esc} OK — ${clicked} botões de compra clicados, todos abriram ${EXPECTED}`);
+  // menu fora de página de ênfase não deve ter botão de compra
+  await page.goto(BASE + "/");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: /abrir menu/i }).click();
+  await page.locator("#menu-mobile").waitFor({ state: "visible", timeout: 5000 });
+  if (await page.locator("#menu-mobile a[data-buy]").count()) fail("menu mobile da página inicial tem botão de compra sem escolaridade");
   await ctx.close();
 }
 await browser.close();

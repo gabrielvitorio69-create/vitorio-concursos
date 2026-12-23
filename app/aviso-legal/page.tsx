@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { DISCLAIMER, BRAND, PAYMENT_URL, POLICIES } from "@/lib/config";
+import { DISCLAIMER, BRAND, PAYMENT_URLS, POLICIES } from "@/lib/config";
 import { deliveryText, supportText } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
 
@@ -15,7 +15,7 @@ export default function AvisoLegal() {
           <div><h2 className="text-xl font-bold">Material independente</h2><p className="mt-2">{DISCLAIMER}</p></div>
           <div><h2 className="text-xl font-bold">Sem garantia de aprovação</h2><p className="mt-2">O Projeto Petrobras 60D é um material de estudo. Nenhum material garante aprovação em concurso público.</p></div>
           <div><h2 className="text-xl font-bold">Editais e conteúdos</h2><p className="mt-2">Os conteúdos programáticos exibidos referem-se aos editais indicados em cada página, que podem ser diferentes do próximo edital. O candidato deve sempre consultar o edital vigente publicado pela empresa e pela banca organizadora.</p></div>
-          <div><h2 className="text-xl font-bold">Compra e entrega</h2><p className="mt-2">O pagamento é realizado no checkout externo da InfinitePay ({new URL(PAYMENT_URL).hostname}). {deliveryText()} {supportText()}</p>
+          <div><h2 className="text-xl font-bold">Compra e entrega</h2><p className="mt-2">O pagamento é realizado no checkout externo da InfinitePay ({new URL(PAYMENT_URLS.superior).hostname}). {deliveryText()} {supportText()}</p>
             {POLICIES.guarantee && <p className="mt-2">{POLICIES.guarantee}</p>}
             {POLICIES.refundPolicy && <p className="mt-2">{POLICIES.refundPolicy}</p>}
           </div>

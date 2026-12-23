@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { KIT, DIFERENCIAIS } from "@/data/kit";
-import { BRAND, SOCIAL, PRODUCT, formatPrice, SCARCITY, TESTIMONIALS, POLICIES, DISCLAIMER, EXAM_BOARD } from "@/lib/config";
+import { BRAND, SOCIAL, PRODUCT, formatPrice, SCARCITY, TESTIMONIALS, POLICIES, DISCLAIMER, EXAM_BOARD, type EscolaridadeCheckout } from "@/lib/config";
 import { Icon, InstagramIcon, YouTubeIcon } from "./Icon";
 import { BuyButton } from "./BuyButton";
 
@@ -203,7 +203,7 @@ export function HowItWorks() {
   );
 }
 
-export function OfferCard({ enfaseNome, location = "oferta" }: { enfaseNome?: string; location?: string }) {
+export function OfferCard({ enfaseNome, location = "oferta", escolaridade }: { enfaseNome?: string; location?: string; escolaridade: EscolaridadeCheckout }) {
   return (
     <div className="relative overflow-hidden rounded-[1.75rem] bg-ink-950 p-1 shadow-2xl">
       <div className="absolute inset-0 bg-gradient-to-br from-gold-400/40 via-transparent to-brand-500/40" aria-hidden="true" />
@@ -231,7 +231,7 @@ export function OfferCard({ enfaseNome, location = "oferta" }: { enfaseNome?: st
           </div>
         </div>
         <div className="mt-6">
-          <BuyButton location={location} full />
+          <BuyButton location={location} escolaridade={escolaridade} full />
         </div>
         <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-white/50">
           <Icon name="lock" className="h-3.5 w-3.5" /> Você será direcionado(a) ao checkout seguro da InfinitePay.
@@ -322,7 +322,7 @@ export function DisclaimerBox() {
   );
 }
 
-export function FinalCTA({ location = "cta-final", buyLabel }: { location?: string; buyLabel?: string }) {
+export function FinalCTA({ location = "cta-final", buyLabel, escolaridade }: { location?: string; buyLabel?: string; escolaridade?: EscolaridadeCheckout }) {
   return (
     <section className="relative overflow-hidden bg-brand-950 py-20 text-white sm:py-28">
       <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
@@ -333,8 +333,8 @@ export function FinalCTA({ location = "cta-final", buyLabel }: { location?: stri
           Encontre sua ênfase, organize seus estudos e comece sua preparação com o Projeto Petrobras 60D.
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          {buyLabel ? (
-            <BuyButton location={location}>{buyLabel}</BuyButton>
+          {buyLabel && escolaridade ? (
+            <BuyButton location={location} escolaridade={escolaridade}>{buyLabel}</BuyButton>
           ) : (
             <Link href="/petrobras/" className="btn-gold px-7 py-4 text-base sm:text-lg">
               Quero encontrar minha ênfase <Icon name="arrow" className="h-5 w-5" />

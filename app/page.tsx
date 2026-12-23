@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { BoardBanner, KitGrid, KitMockup, SectionHeading, TeacherSection, SocialSection, HowItWorks, FinalCTA, Testimonials, DisclaimerBox, FAQ, buildFaq } from "@/components/sections";
-import { BuyButton } from "@/components/BuyButton";
 import { enfasesBy } from "@/lib/data";
 import { formatPrice } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
@@ -105,7 +104,7 @@ export default function Home() {
           <div>
             <SectionHeading eyebrow="Dúvidas" title="Perguntas frequentes" />
             <div className="mt-8"><FAQ items={buildFaq().slice(0, 6)} /></div>
-            <div className="mt-6"><BuyButton location="home-faq" size="md">Adquirir meu material</BuyButton></div>
+            <div className="mt-6"><Link href="/petrobras/" className="btn-gold px-5 py-3 text-sm sm:text-base">Adquirir meu material <Icon name="arrow" className="h-5 w-5" /></Link></div>
           </div>
         </div>
       </section>

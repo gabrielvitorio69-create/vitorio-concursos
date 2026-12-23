@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
-import { PAYMENT_URL } from "@/lib/config";
+import { paymentUrlFor } from "@/lib/config";
 
 const NAV = [
   { href: "/", label: "Início" },
@@ -24,6 +24,9 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Botão de compra do menu: só em páginas de ênfase, com o link da escolaridade da página.
+  const isEnfasePage = /^\/petrobras\/(medio-tecnico|superior)\/[^/]+\/?$/.test(pathname ?? "");
+  const menuEsc = isEnfasePage ? (pathname!.startsWith("/petrobras/superior/") ? "superior" : "medio-tecnico") : null;
   const isActive = (href: string) => {
     const p = (pathname ?? "/").replace(/\/?$/, "/");
     return href === "/" || href === "/petrobras/" ? p === href : p.startsWith(href);
@@ -80,16 +83,23 @@ export function Header() {
                 <Icon name="arrow" className="h-5 w-5 opacity-50" />
               </Link>
             ))}
-            <a
-              href={PAYMENT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-buy="true"
-              data-location="menu-mobile"
-              className="btn-gold mt-4 px-6 py-4"
-            >
-              Adquirir Projeto Petrobras 60D
-            </a>
+            {menuEsc ? (
+              <a
+                href={paymentUrlFor(menuEsc)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-buy="true"
+                data-escolaridade={menuEsc}
+                data-location="menu-mobile"
+                className="btn-gold mt-4 px-6 py-4"
+              >
+                Adquirir Projeto Petrobras 60D
+              </a>
+            ) : (
+              <Link href="/petrobras/" onClick={() => setOpen(false)} className="btn-gold mt-4 px-6 py-4">
+                Encontrar minha ênfase
+              </Link>
+            )}
           </nav>
         </div>
       )}

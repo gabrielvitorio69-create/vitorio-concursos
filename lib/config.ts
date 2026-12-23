@@ -2,11 +2,23 @@
  * CONFIGURAÇÃO CENTRAL DO SITE — Vitorio Concursos
  * ------------------------------------------------
  * Altere aqui preço, link de pagamento, redes sociais e textos comerciais.
- * Todos os botões de compra do site leem PAYMENT_URL deste arquivo.
+ * Todos os botões de compra do site leem PAYMENT_URLS deste arquivo.
  */
 
-/** Link ÚNICO de pagamento (InfinitePay). Usado em TODOS os botões de compra. */
-export const PAYMENT_URL = "https://checkout.infinitepay.io/gabriel-vitorio-07/yxPjLqLvnp";
+/**
+ * Links de pagamento (InfinitePay), um por escolaridade.
+ * Cada botão de compra usa o link da escolaridade da página em que está.
+ */
+export const PAYMENT_URLS = {
+  "medio-tecnico": "https://checkout.infinitepay.io/gabriel-vitorio-07/yxPjLqLvnp",
+  superior: "https://checkout.infinitepay.io/gabriel-vitorio-07/nXNv93EQOQ",
+} as const;
+
+export type EscolaridadeCheckout = keyof typeof PAYMENT_URLS;
+
+export function paymentUrlFor(escolaridade: EscolaridadeCheckout): string {
+  return PAYMENT_URLS[escolaridade];
+}
 
 /**
  * Banca do PRÓXIMO concurso (contratada pela Petrobras), informada pela Vitorio Concursos.

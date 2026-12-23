@@ -74,7 +74,7 @@ export default async function EnfasePage({ params }: P) {
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-white/75">Uma preparação direcionada para estudar o conteúdo da sua especialidade com organização, estratégia e foco.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <BuyButton location="topo" />
+              <BuyButton location="topo" escolaridade={e.escolaridade} />
               <a href="#conteudo-programatico" className="btn-ghost-dark">Ver conteúdo programático</a>
             </div>
           </div>
@@ -159,7 +159,7 @@ export default async function EnfasePage({ params }: P) {
               <div className="card p-5 text-center">
                 <p className="text-sm text-ink-700">Material completo da ênfase</p>
                 <p className="font-display text-3xl font-extrabold">{formatPrice()}</p>
-                <div className="mt-3"><BuyButton location="conteudo-lateral" size="md" full>Quero meu material</BuyButton></div>
+                <div className="mt-3"><BuyButton location="conteudo-lateral" escolaridade={e.escolaridade} size="md" full>Quero meu material</BuyButton></div>
               </div>
             </aside>
           </div>
@@ -171,7 +171,7 @@ export default async function EnfasePage({ params }: P) {
         <div className="container-x">
           <SectionHeading eyebrow="O que você vai receber" title="5 materiais digitais para a sua preparação" lead={`Todos organizados para a ênfase ${e.nome}.`} />
           <div className="mt-10"><KitGrid /></div>
-          <div className="mt-10 text-center"><BuyButton location="meio-kit" /></div>
+          <div className="mt-10 text-center"><BuyButton location="meio-kit" escolaridade={e.escolaridade} /></div>
         </div>
       </section>
 
@@ -191,7 +191,7 @@ export default async function EnfasePage({ params }: P) {
       {/* BLOCO 7 — Oferta */}
       <section id="oferta" className="section scroll-mt-16 bg-grid-light">
         <div className="container-x max-w-3xl">
-          <OfferCard enfaseNome={e.nome} location="oferta" />
+          <OfferCard enfaseNome={e.nome} location="oferta" escolaridade={e.escolaridade} />
         </div>
       </section>
 
@@ -224,9 +224,9 @@ export default async function EnfasePage({ params }: P) {
       )}
 
       {/* BLOCO 9 — Chamada final */}
-      <FinalCTA location="cta-final" buyLabel="Adquirir meu material" />
+      <FinalCTA location="cta-final" buyLabel="Adquirir meu material" escolaridade={e.escolaridade} />
       <div className="h-20 md:hidden" aria-hidden="true" />
-      <StickyBuyBar />
+      <StickyBuyBar escolaridade={e.escolaridade} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     </>

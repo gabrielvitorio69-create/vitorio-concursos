@@ -62,7 +62,7 @@ Tudo o que muda com frequência está em **`lib/config.ts`**:
 
 | O que alterar | Onde |
 |---|---|
-| **Link de pagamento** (usado em todos os botões de compra) | `PAYMENT_URL` |
+| **Links de pagamento**: um para nível médio/técnico e outro para nível superior. Cada botão usa o link da escolaridade da página | `PAYMENT_URLS` |
 | Preço | `PRODUCT.priceCents` (em centavos: `35000` = R$ 350,00) |
 | Banca do próximo concurso (exibida no site: “material no modelo da Cesgranrio”) | `EXAM_BOARD` |
 | Instagram / YouTube | `SOCIAL` (o `youtube.url` está `null` até você confirmar o endereço do canal) |
