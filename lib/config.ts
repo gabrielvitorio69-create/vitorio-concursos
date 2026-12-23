@@ -82,7 +82,7 @@ export const SCARCITY = {
 export const TESTIMONIALS: { name: string; text: string; context?: string; photo?: string }[] = [];
 
 export const SITE = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://vitorio-concursos.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://vitorio-concursos.gabrielvitorio69.workers.dev").replace(/\/$/, ""),
   locale: "pt_BR",
   defaultTitle: "Projeto Petrobras 60D | Vitorio Concursos",
   defaultDescription:
