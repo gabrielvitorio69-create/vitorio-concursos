@@ -31,13 +31,27 @@ export const EXAM_BOARD = {
 
 export const PRODUCT = {
   name: "Projeto Petrobras 60D",
-  /** Preço em centavos para evitar erros de arredondamento. 35000 = R$ 350,00 */
-  priceCents: 35000,
   format: "Material digital (principalmente PDF)",
 } as const;
 
-export function formatPrice(cents: number = PRODUCT.priceCents): string {
+/**
+ * Preços por escolaridade (valores em centavos).
+ * O site mostra SOMENTE a parcela (ex.: "12x de R$ 35,92"); o valor cheio não é exibido.
+ * fullCents fica aqui apenas como referência interna.
+ */
+export const PRICES = {
+  "medio-tecnico": { fullCents: 35000, installments: 12, installmentCents: 3592 },
+  superior: { fullCents: 50000, installments: 12, installmentCents: 5131 },
+} as const;
+
+export function formatMoney(cents: number): string {
   return (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+/** Ex.: "12x de R$ 35,92" */
+export function installmentText(escolaridade: keyof typeof PRICES): string {
+  const p = PRICES[escolaridade];
+  return `${p.installments}x de ${formatMoney(p.installmentCents)}`;
 }
 
 export const BRAND = {

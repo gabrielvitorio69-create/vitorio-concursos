@@ -20,7 +20,7 @@ O resultado detalhado da última execução fica em `docs/test-results.json`.
 | Links externos | 7 (checkout, Instagram, busca do YouTube, 4 PDFs oficiais) |
 | SEO por página | `<title>`, meta description, canonical correto, Open Graph, `lang="pt-BR"` e exatamente 1 `<h1>` em todas as páginas |
 | Sitemap / robots | sitemap.xml com 48 URLs, todas existentes; robots.txt aponta para o sitemap |
-| Conteúdo obrigatório (40 ênfases) | preço R$ 350,00, conteúdo programático (blocos específicos + conhecimentos básicos), edital, banca, 5 itens do kit, Professor Gabriel, FAQ “O material é oficial da Petrobras?”, chamada final |
+| Conteúdo obrigatório (40 ênfases) | parcela (técnico 12x de R$ 35,92; superior 12x de R$ 51,31; valor cheio nunca exibido), conteúdo programático (blocos específicos + conhecimentos básicos), edital, banca, 5 itens do kit, Professor Gabriel, FAQ “O material é oficial da Petrobras?”, chamada final |
 | Frases proibidas | nenhuma promessa de aprovação garantida ou de vínculo oficial |
 | Navegador (Chromium) | 192 carregamentos (48 páginas × 4 larguras: 360, 390, 768 e 1366 px): HTTP 200, **sem rolagem horizontal**, botões de compra com pelo menos 40 px de altura, sem erros de JavaScript |
 | Fluxo completo no celular (iPhone 13 emulado), nas duas escolaridades | Início → “Encontrar minha ênfase” → escolaridade → busca → página da ênfase (Manutenção – Elétrica / Engenharia de Equipamentos – Elétrica) → menu mobile → voltar/avançar → **clique real em cada um dos 6 botões de compra: todos abriram nova aba no link certo da escolaridade** |

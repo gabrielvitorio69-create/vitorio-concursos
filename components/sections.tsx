@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { KIT, DIFERENCIAIS } from "@/data/kit";
-import { BRAND, SOCIAL, PRODUCT, formatPrice, SCARCITY, TESTIMONIALS, POLICIES, DISCLAIMER, EXAM_BOARD, type EscolaridadeCheckout } from "@/lib/config";
+import { BRAND, SOCIAL, PRODUCT, PRICES, formatMoney, SCARCITY, TESTIMONIALS, POLICIES, DISCLAIMER, EXAM_BOARD, type EscolaridadeCheckout } from "@/lib/config";
 import { Icon, InstagramIcon, YouTubeIcon } from "./Icon";
 import { BuyButton } from "./BuyButton";
 
@@ -225,8 +225,11 @@ export function OfferCard({ enfaseNome, location = "oferta", escolaridade }: { e
         </ul>
         <div className="mt-8 flex flex-col gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm text-white/60">Investimento único</p>
-            <p className="font-display text-5xl font-extrabold text-white sm:text-6xl">{formatPrice()}</p>
+            <p className="text-sm text-white/60">Investimento</p>
+            <p className="font-display font-extrabold text-white">
+              <span className="text-2xl sm:text-3xl">{PRICES[escolaridade].installments}x de </span>
+              <span className="text-5xl sm:text-6xl">{formatMoney(PRICES[escolaridade].installmentCents)}</span>
+            </p>
             <p className="mt-1 text-xs text-white/50">{PRODUCT.format}. Formas de pagamento disponíveis no checkout da InfinitePay.</p>
           </div>
         </div>

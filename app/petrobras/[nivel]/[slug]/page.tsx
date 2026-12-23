@@ -7,7 +7,7 @@ import { Syllabus } from "@/components/Syllabus";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { BoardBanner, KitGrid, Diferenciais, TeacherSection, OfferCard, FAQ, buildFaq, FinalCTA, SectionHeading, DisclaimerBox, Testimonials } from "@/components/sections";
 import { ESCOLARIDADES, enfasesBy, enfaseUrl, getEdital, getEnfase, publishedEnfases } from "@/lib/data";
-import { PRODUCT, SITE, formatPrice, EXAM_BOARD } from "@/lib/config";
+import { installmentText, EXAM_BOARD } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -40,15 +40,6 @@ export default async function EnfasePage({ params }: P) {
   const faq = buildFaq(e.nome);
   const related = enfasesBy(e.escolaridade).filter((x) => x.slug !== e.slug && x.area === e.area).slice(0, 3);
 
-  const productLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${PRODUCT.name} — ${e.nome}`,
-    description: `Material digital preparatório independente para a ênfase ${e.nome} (${esc.label}) do concurso Petrobras.`,
-    brand: { "@type": "Brand", name: "Vitorio Concursos" },
-    category: "Material preparatório para concursos",
-    offers: { "@type": "Offer", price: (PRODUCT.priceCents / 100).toFixed(2), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: `${SITE.url}${enfaseUrl(e)}` },
-  };
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -108,7 +99,7 @@ export default async function EnfasePage({ params }: P) {
                   </dd>
                 </div>
               )}
-              <div className="border-t border-white/10 pt-3"><dt className="text-white/50">Investimento</dt><dd className="font-display text-2xl font-extrabold text-white">{formatPrice()}</dd></div>
+              <div className="border-t border-white/10 pt-3"><dt className="text-white/50">Investimento</dt><dd className="font-display text-2xl font-extrabold text-white">{installmentText(e.escolaridade)}</dd></div>
             </dl>
           </aside>
         </div>
@@ -158,7 +149,7 @@ export default async function EnfasePage({ params }: P) {
               </div>
               <div className="card p-5 text-center">
                 <p className="text-sm text-ink-700">Material completo da ênfase</p>
-                <p className="font-display text-3xl font-extrabold">{formatPrice()}</p>
+                <p className="font-display text-3xl font-extrabold">{installmentText(e.escolaridade)}</p>
                 <div className="mt-3"><BuyButton location="conteudo-lateral" escolaridade={e.escolaridade} size="md" full>Quero meu material</BuyButton></div>
               </div>
             </aside>
@@ -227,7 +218,6 @@ export default async function EnfasePage({ params }: P) {
       <FinalCTA location="cta-final" buyLabel="Adquirir meu material" escolaridade={e.escolaridade} />
       <div className="h-20 md:hidden" aria-hidden="true" />
       <StickyBuyBar escolaridade={e.escolaridade} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     </>
   );

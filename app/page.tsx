@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { BoardBanner, KitGrid, KitMockup, SectionHeading, TeacherSection, SocialSection, HowItWorks, FinalCTA, Testimonials, DisclaimerBox, FAQ, buildFaq } from "@/components/sections";
 import { enfasesBy } from "@/lib/data";
-import { formatPrice } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -66,7 +65,7 @@ export default function Home() {
           />
           <div className="mt-12"><KitGrid /></div>
           <div className="mt-10 flex flex-col items-start gap-4 rounded-2xl bg-brand-50 p-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-ink-800"><strong className="font-display text-xl">{formatPrice()}</strong> · os cinco materiais da sua ênfase em formato digital.</p>
+            <p className="text-ink-800"><strong className="font-display text-lg">Os cinco materiais da sua ênfase</strong>, em formato digital.</p>
             <Link href="/petrobras/" className="btn-primary">Escolher minha ênfase <Icon name="arrow" className="h-5 w-5" /></Link>
           </div>
         </div>

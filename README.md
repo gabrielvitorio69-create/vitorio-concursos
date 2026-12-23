@@ -63,7 +63,7 @@ Tudo o que muda com frequência está em **`lib/config.ts`**:
 | O que alterar | Onde |
 |---|---|
 | **Links de pagamento**: um para nível médio/técnico e outro para nível superior. Cada botão usa o link da escolaridade da página | `PAYMENT_URLS` |
-| Preço | `PRODUCT.priceCents` (em centavos: `35000` = R$ 350,00) |
+| Preço (o site mostra só a parcela: técnico 12x de R$ 35,92, superior 12x de R$ 51,31) | `PRICES` (valores em centavos) |
 | Banca do próximo concurso (exibida no site: “material no modelo da Cesgranrio”) | `EXAM_BOARD` |
 | Instagram / YouTube | `SOCIAL` (o `youtube.url` está `null` até você confirmar o endereço do canal) |
 | Foto do Professor Gabriel | coloque o arquivo em `public/images/professor-gabriel.jpg` e defina `BRAND.teacherPhoto = "/images/professor-gabriel.jpg"` |
@@ -124,7 +124,7 @@ Opcionais: `NEXT_PUBLIC_GA_ID` (Google Analytics 4) e `NEXT_PUBLIC_META_PIXEL_ID
 1. **Endereço do canal do YouTube:** não foi possível confirmar daqui. Enquanto isso, o site leva a uma busca no YouTube pelo nome “Gabriel Vitorio - Vitorio Concursos”. Quando confirmar, coloque o endereço em `SOCIAL.youtube.url`.
 2. **Foto real** do Professor Gabriel (o espaço já está reservado).
 3. **Prazo e forma de entrega, garantia e reembolso** (`POLICIES`). Para vendas pela internet, o Código de Defesa do Consumidor (art. 49) prevê direito de arrependimento de 7 dias. Confirme a sua política.
-4. Confirmar na InfinitePay que o link de pagamento corresponde ao produto de R$ 350,00.
+4. Confirmar na InfinitePay que cada link abre o produto certo: técnico (12x de R$ 35,92) e superior (12x de R$ 51,31).
 5. Criar as contas de hospedagem (eu não criei nenhuma conta em seu nome).
 6. Revisar o conteúdo programático das páginas antes de divulgar (ver `docs/RELATORIO-FONTES.md`).
 

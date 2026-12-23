@@ -82,7 +82,8 @@ for (const file of htmlFiles) {
   const isEnfase = /^\/petrobras\/(medio-tecnico|superior)\/[^/]+\/$/.test(route);
   if (isEnfase) {
     if (buys < 6) fail(`${route}: apenas ${buys} botões de compra`);
-    if (!/R\$(\s|\u00a0|&nbsp;)350,00/.test(html)) fail(`${route}: preço não encontrado`);
+    const parcela = route.startsWith("/petrobras/superior/") ? "51,31" : "35,92";
+    if (!new RegExp(`12x de R\\$(\\s|\u00a0|&nbsp;)${parcela}`).test(html)) fail(`${route}: parcela 12x de R$ ${parcela} não encontrada`);
     if (!/id="conteudo-programatico"/.test(html)) fail(`${route}: sem conteúdo programático`);
     for (const t of ["Bloco I", "Conhecimentos básicos", "Edital nº 1 – PETROBRAS/PSP RH", "Cebraspe", "Professor Gabriel", "O material é oficial da Petrobras?", "Sua preparação merece um planejamento."]) {
       if (!html.includes(t)) fail(`${route}: conteúdo obrigatório ausente: ${t}`);
@@ -93,6 +94,14 @@ for (const file of htmlFiles) {
   }
   report.buyButtons += buys;
   report.perPage.push({ route, buys, title });
+}
+
+// valor cheio nunca deve aparecer (somente parcelas)
+for (const file of htmlFiles) {
+  const html = readFileSync(file, "utf8");
+  const m = html.match(/R\$(\s|\u00a0|&nbsp;)?(350|500)(,00)?\b/) || html.match(/"price":/);
+  if (m) fail(`${routeOf(file)}: valor cheio exibido ("${m[0]}")`);
+  if (routeOf(file) === "/" && /12x de/.test(html)) fail("/: página inicial não deve exibir preço");
 }
 
 // sitemap/robots
