@@ -94,7 +94,7 @@ export default function Home() {
         <div className="container-x grid gap-14 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Alunos" title="Depoimentos" />
-            <div className="mt-8"><Testimonials /></div>
+            <div className="mt-8"><Testimonials columns={1} /></div>
             <div className="mt-8"><DisclaimerBox /></div>
           </div>
           <div>

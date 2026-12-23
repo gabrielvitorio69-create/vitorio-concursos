@@ -93,7 +93,7 @@ export function TeacherSection({ headingLevel = "h2" }: { headingLevel?: "h2" | 
         <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-gold-400/30 to-brand-500/20 blur-xl" aria-hidden="true" />
         {BRAND.teacherPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={BRAND.teacherPhoto} alt="Professor Gabriel Vitorio" className="relative aspect-[4/5] w-full rounded-[1.75rem] object-cover shadow-card" loading="lazy" />
+          <img src={BRAND.teacherPhoto} alt="Professor Gabriel Vitorio, da Vitorio Concursos" width={800} height={1000} className="relative aspect-[4/5] w-full rounded-[1.75rem] object-cover shadow-card ring-1 ring-ink-900/5" loading="lazy" decoding="async" />
         ) : (
           <div className="relative grid aspect-[4/5] w-full place-items-center rounded-[1.75rem] border-2 border-dashed border-brand-300 bg-gradient-to-br from-brand-50 to-white text-center shadow-card">
             <div className="px-8">
@@ -229,24 +229,27 @@ export function OfferCard({ enfaseNome, location = "oferta" }: { enfaseNome?: st
   );
 }
 
-export function Testimonials() {
+export function Testimonials({ columns = 3 }: { columns?: 1 | 3 }) {
   if (TESTIMONIALS.length === 0) {
     return (
       <div className="rounded-2xl border-2 border-dashed border-ink-900/10 p-8 text-center">
-        <Icon name="user" className="mx-auto h-8 w-8 text-ink-700/40" />
-        <p className="mt-3 font-display font-bold">Depoimentos de alunos</p>
-        <p className="mx-auto mt-1 max-w-lg text-sm text-ink-700">
-          Espaço reservado para depoimentos reais e autorizados de alunos da Vitorio Concursos. Nenhum depoimento é exibido sem autorização.
-        </p>
+        <p className="font-display font-bold">Depoimentos de alunos</p>
+        <p className="mx-auto mt-1 max-w-lg text-sm text-ink-700">Espaço reservado para depoimentos reais e autorizados.</p>
       </div>
     );
   }
   return (
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className={`grid gap-4 ${columns === 3 ? "md:grid-cols-3" : ""}`}>
       {TESTIMONIALS.map((t) => (
-        <figure key={t.name} className="card p-6">
-          <blockquote className="text-sm leading-relaxed">“{t.text}”</blockquote>
-          <figcaption className="mt-4 text-sm font-bold">{t.name}{t.context && <span className="block font-normal text-ink-700">{t.context}</span>}</figcaption>
+        <figure key={t.title} className="flex flex-col rounded-2xl border border-ink-900/[0.07] bg-white p-6">
+          <span className="font-display text-4xl leading-none text-gold-500" aria-hidden="true">“</span>
+          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">{t.title}</p>
+          <blockquote className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink-800">{t.text}</blockquote>
+          <figcaption className="mt-5 border-t border-ink-900/[0.06] pt-3 text-xs text-ink-700/70">
+            {t.name && <span className="block text-sm font-semibold text-ink-900">{t.name}</span>}
+            {t.context && <span className="block">{t.context}</span>}
+            {t.illustrative && <span className="italic">— Exemplo ilustrativo de depoimento.</span>}
+          </figcaption>
         </figure>
       ))}
     </div>

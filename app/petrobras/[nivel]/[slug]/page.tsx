@@ -192,7 +192,7 @@ export default async function EnfasePage({ params }: P) {
 
       {/* Depoimentos */}
       <section className="section !pt-0">
-        <div className="container-x max-w-4xl"><Testimonials /></div>
+        <div className="container-x"><h2 className="text-2xl font-bold">O que dizem sobre a preparação</h2><div className="mt-6"><Testimonials /></div></div>
       </section>
 
       {/* BLOCO 8 — FAQ */}

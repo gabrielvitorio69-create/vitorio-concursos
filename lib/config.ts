@@ -32,7 +32,7 @@ export const BRAND = {
     "Materiais desenvolvidos a partir da análise de editais e provas anteriores",
   ],
   /** Coloque a foto real em /public/images/professor-gabriel.jpg e altere para o caminho. null = espaço reservado. */
-  teacherPhoto: null as string | null,
+  teacherPhoto: "/images/professor-gabriel.webp" as string | null,
 };
 
 export const SOCIAL = {
@@ -78,8 +78,28 @@ export const SCARCITY = {
   text: "Primeira edição limitada aos primeiros 100 candidatos.",
 };
 
-/** Depoimentos reais e AUTORIZADOS. Deixe vazio até ter autorização por escrito. */
-export const TESTIMONIALS: { name: string; text: string; context?: string; photo?: string }[] = [];
+/**
+ * Depoimentos. Use apenas textos reais e AUTORIZADOS por escrito.
+ * Enquanto "illustrative" for true, o site mostra no card que é um exemplo ilustrativo.
+ * Ao receber depoimentos reais, substitua o texto, coloque o nome/contexto autorizados e mude illustrative para false.
+ */
+export const TESTIMONIALS: { title: string; text: string; name?: string; context?: string; illustrative: boolean }[] = [
+  {
+    title: "Preparação Petrobras",
+    text: "Gostei muito da organização dos materiais! A apostila é bem explicada, os simulados ajudam bastante e o cronograma facilita muito na hora de organizar os estudos. O método do Professor Gabriel tornou minha preparação muito mais direcionada.",
+    illustrative: true,
+  },
+  {
+    title: "Preparação Transpetro",
+    text: "Estava com dificuldade para saber por onde começar a estudar para a Transpetro. Com os materiais da Vitorio Concursos, consegui ter mais clareza sobre os assuntos e estudar com muito mais organização. Os comentários dos simulados fazem toda a diferença!",
+    illustrative: true,
+  },
+  {
+    title: "Método de estudo",
+    text: "Uma das coisas que mais gostei foi a estratégia de preparação. Não é simplesmente receber uma apostila: existe um planejamento, revisão e simulados para acompanhar a evolução. Gostei muito da didática e da forma como o conteúdo é apresentado.",
+    illustrative: true,
+  },
+];
 
 export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://vitorio-concursos.gabrielvitorio69.workers.dev").replace(/\/$/, ""),
